@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="d-flex justify-content-center align-items-center vh-100">
+        <div class="flex-row">
+          <img src="https://m.media-amazon.com/images/I/61ApXYSIlVL.png" alt="">
+        </div>
+        <div class="flex-row">
+            <div class="text-center mx-5 w-100 p-5 shadow">
+                <h1 class="fw-bolder mb-5">Advanced Age Calculator</h1>
+                <input type="text" placeholder="Enter your name" class="form-control form-control-lg mx-auto rounded" id="name"> <br>
+                <input type="date"class="form-control form-control-lg mx-auto rounded" id="dob">
+                <button class="btn btn-success mt-5 p-3" onclick="calcAge()">Calculate Age</button>
+                <div id="result" class="mt-4">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+      function calcAge() {
+    let name = document.getElementById("name").value;
+    let db = document.getElementById("dob").value;
+    let result = document.getElementById("result");
+
+    if (!db) {
+        result.innerHTML = '<p class="text-danger">⚠️ Please enter your date of birth</p>'
+        return;
+    }
+
+    let birthDate = new Date(db);
+    let today = new Date();
+
+    // age difference in years, months, days
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
+
+    if (days < 0) {
+        months--;
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+     
+    let nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+    if (nextBirthday < today) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+    }
+    let diffTime = nextBirthday - today;
+    let daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+
+    // day of the week
+    let weekDays = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    let bornDay = weekDays[birthDate.getDay()];
+
+    result.innerHTML = `
+        <b>${name}</b>, you are <b>${years} years, ${months} months, ${days} days</b> old.<br>
+        You were born on a <b>${bornDay}</b>.<br>
+         🎂 Your next birthday is in <b>${daysLeft} days</b>.`
+}
+    </script>
+</body>
+</html>
